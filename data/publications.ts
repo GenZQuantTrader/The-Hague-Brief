@@ -1,14 +1,14 @@
-export interface Article {
+export interface ArticleItem {
   slug: string;
   title: string;
   author: string;
-  role: string;
-  category: string;
-  date: string;
-  readTime: string;
-  excerpt: string;
+  role?: string;
+  category?: string;
+  date?: string;
+  readTime?: string;
+  excerpt?: string;
   content: string[];
-  footnotes?: string[]; // Optional array of footnote strings
+  footnotes?: string[];
 };
 
 export type OpinionItem = {
