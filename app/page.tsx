@@ -25,7 +25,10 @@ export default function HomePage() {
               <span>The Hague Quarterly</span>
               <span>Vol. 01</span>
             </div>
-
+            
+            <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
+            Cover Story • Quarterly Icon
+          </span>
             <div className="my-12 space-y-3">
               <img
                 src="/Ituah-Imhanze-FCArb.avif"
@@ -54,9 +57,6 @@ export default function HomePage() {
 
         {/* 2. Cover Story, Quote & Download Buttons */}
         <div className="space-y-6 lg:col-span-7">
-          <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
-            Cover Story • Quarterly Icon
-          </span>
           <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-black sm:text-6xl">
             Ituah Imhanze MCIArb UK, FCArb: Managing Partner, KENNA
           </h1>
