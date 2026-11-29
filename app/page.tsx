@@ -13,8 +13,46 @@ export default function HomePage() {
         <span>Lagos • Hague • Global</span>
       </div>
 
-      {/* Hero Split: Cover Story + Styled Magazine Mockup */}
+      {/* Hero Split: Magazine Mockup First, Then Quote & Download Buttons */}
       <section className="grid items-center gap-12 lg:grid-cols-12">
+        {/* 1. Stylized Print Magazine Cover Card */}
+        <div className="lg:col-span-5">
+          <Link
+            href="/magazines"
+            className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-black via-neutral-900 to-emerald-950 p-8 text-white shadow-2xl transition duration-300 hover:-translate-y-1.5"
+          >
+            <div className="flex items-center justify-between border-b border-white/20 pb-4 text-xs uppercase tracking-widest text-emerald-400">
+              <span>The Hague Quarterly</span>
+              <span>Vol. 01</span>
+            </div>
+
+            <div className="my-12 space-y-3">
+              <img
+                src="/Ituah-Imhanze-FCArb.avif"
+                alt="Ituah Imhanze FCArb magazine feature"
+                className="h-full w-full rounded-lg object-cover"
+              />
+              <p className="text-xs uppercase tracking-[0.25em] text-neutral-300">
+                The Inaugural Edition
+              </p>
+              <h2 className="font-serif text-4xl font-extrabold leading-tight">
+                Ituah Imahnze
+              </h2>
+              <p className="text-sm text-neutral-300">
+                Inside the minds of Nigeria's leading legal experts, thought leaders and policy makers.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-white/20 pt-4 text-xs text-neutral-300">
+              <span>68 Pages • Free PDF Edition</span>
+              <span className="font-semibold text-emerald-400 transition-transform group-hover:translate-x-1">
+                Explore Issue →
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        {/* 2. Cover Story, Quote & Download Buttons */}
         <div className="space-y-6 lg:col-span-7">
           <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
             Cover Story • Quarterly Icon
@@ -39,43 +77,6 @@ export default function HomePage() {
               Read Latest Articles
             </Link>
           </div>
-        </div>
-
-        {/* Stylized Print Magazine Cover Card */}
-        <div className="lg:col-span-5">
-          <Link
-            href="/magazines"
-            className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-black via-neutral-900 to-emerald-950 p-8 text-white shadow-2xl transition duration-300 hover:-translate-y-1.5"
-          >
-            <div className="flex items-center justify-between border-b border-white/20 pb-4 text-xs uppercase tracking-widest text-emerald-400">
-              <span>The Hague Quarterly</span>
-              <span>Vol. 01</span>
-            </div>
-
-            <div className="my-12 space-y-3">
-              <img 
-              src="/Ituah-Imhanze-FCArb.avif"
-              alt="Ituah Imhanze FCArb magazine feature"
-               className="h-full w-full object-cover"
-               />
-              <p className="text-xs uppercase tracking-[0.25em] text-neutral-300">
-                The Inaugural Edition
-              </p>
-              <h2 className="font-serif text-4xl font-extrabold leading-tight">
-                Ituah Imahnze
-              </h2>
-              <p className="text-sm text-neutral-300">
-                Inside the minds of Nigeria's leading legal experts, thought leaders and policy makers.
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-white/20 pt-4 text-xs text-neutral-300">
-              <span>68 Pages • Free PDF Edition</span>
-              <span className="font-semibold text-emerald-400 transition-transform group-hover:translate-x-1">
-                Explore Issue →
-              </span>
-            </div>
-          </Link>
         </div>
       </section>
 
@@ -142,7 +143,7 @@ export default function HomePage() {
               03 • People & Culture
             </span>
             <h3 className="mt-3 font-serif text-2xl font-bold text-black transition-colors group-hover:text-emerald-700">
-             Who we are →
+              Who we are →
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">
               Meet the editors, writers and designers building The Hague Brief.
