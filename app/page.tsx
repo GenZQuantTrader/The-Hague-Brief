@@ -29,6 +29,7 @@ export default function HomePage() {
             <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
             Cover Story • Quarterly Icon
           </span>
+          
             <div className="my-12 space-y-3">
               <img
                 src="/Ituah-Imhanze-FCArb.avif"
