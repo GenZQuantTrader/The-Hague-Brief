@@ -25,11 +25,11 @@ export default async function ArticleDetailPage({
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
           {article.category}
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-black sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
           {article.title}
         </h1>
-        <p className="mt-4 text-sm text-zinc-600">
-          By <span className="font-medium text-zinc-900">{article.author}</span> ·{" "}
+        <p className="mt-4 text-sm text-black">
+          By <span className="font-medium text-black">{article.author}</span> ·{" "}
           {article.date} · {article.readTime}
         </p>
       </header>
