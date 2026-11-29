@@ -25,7 +25,7 @@ export default async function ArticleDetailPage({
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
           {article.category}
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-black sm:text-4xl">
           {article.title}
         </h1>
         <p className="mt-4 text-sm text-black">
