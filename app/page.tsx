@@ -12,6 +12,10 @@ export default function HomePage() {
         <span>Global Issues • Expert Analysis</span>
         <span>Lagos • Hague • Global</span>
       </div>
+      
+      <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
+            Cover Story • Quarterly Icon
+            </span>
 
       {/* Hero Split: Magazine Mockup First, Then Quote & Download Buttons */}
       <section className="grid items-center gap-12 lg:grid-cols-12">
@@ -25,11 +29,7 @@ export default function HomePage() {
               <span>The Hague Quarterly</span>
               <span>Vol. 01</span>
             </div>
-            
-            <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
-            Cover Story • Quarterly Icon
-          </span>
-          
+
             <div className="my-12 space-y-3">
               <img
                 src="/Ituah-Imhanze-FCArb.avif"
