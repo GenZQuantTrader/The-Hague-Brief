@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles } from "@/data/publications";
 
-export function generateStaticParams() {
-  return articles.map((item) => ({ slug: item.slug }));
+export async function generateStaticParams() {
+  return articles.map((article) => ({
+    slug: article.slug,
+  }));
 }
 
-export default async function ArticleReaderPage({
+export default async function ArticleDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -19,42 +20,38 @@ export default async function ArticleReaderPage({
   }
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8 rounded-3xl border border-neutral-200 bg-white/90 p-8 shadow-[0_20px_50px_-12px_rgba(10,10,10,0.08)] backdrop-blur-md md:p-12">
-      <Link
-        href="/articles"
-        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 hover:text-black"
-      >
-        ← Back to Articles
-      </Link>
-
-      <header className="space-y-4 border-b border-neutral-200 pb-6">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-          <span>{article.category}</span>
-          <span>•</span>
-          <span className="text-neutral-500">{article.date}</span>
-          <span>•</span>
-          <span className="text-neutral-500">{article.readTime}</span>
-        </div>
-
-        <h1 className="font-serif text-3xl font-bold leading-tight text-black sm:text-5xl">
+    <article className="mx-auto max-w-3xl px-6 py-16">
+      <header className="border-b border-zinc-200 pb-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+          {article.category}
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
           {article.title}
         </h1>
-
-        <p className="text-lg leading-relaxed text-neutral-600">
-          {article.excerpt}
+        <p className="mt-4 text-sm text-zinc-600">
+          By <span className="font-medium text-zinc-900">{article.author}</span> ·{" "}
+          {article.date} · {article.readTime}
         </p>
-
-        <div className="pt-2 text-sm">
-          <p className="font-semibold text-black">{article.author}</p>
-          <p className="text-xs text-neutral-500">{article.role}</p>
-        </div>
       </header>
 
-      <div className="space-y-6 text-base leading-8 text-neutral-800">
-        {article.content.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
+      <div className="mt-8 space-y-5 text-base leading-relaxed text-zinc-800">
+        {article.content.map((paragraph, idx) => (
+          <p key={idx}>{paragraph}</p>
         ))}
       </div>
+
+      {article.footnotes && article.footnotes.length > 0 && (
+        <section className="mt-12 border-t border-zinc-200 pt-6">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+            Footnotes
+          </h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600">
+            {article.footnotes.map((note, index) => (
+              <li key={index}>{note}</li>
+            ))}
+          </ol>
+        </section>
+      )}
     </article>
   );
 }

@@ -11,10 +11,10 @@ type Issue = {
 
 const issues: Issue[] = [
   {
-    title: "Issue 01 — The New Architects",
+    title: "Issue 01 — The Hague Quarterl",
     volume: "Vol. 01 • Inaugural Edition",
     summary:
-      "Cover stories, deep-dive features, and essays from our inaugural release.",
+      "Cover stories, deep-dive features and essays from our inaugural release.",
     coverUrl: "/images/issue-01.jpg",
     fileUrl: "/downloads/magazine-01.pdf",
     fileName: "Frontiers-Magazine-Issue-01.pdf",
@@ -26,7 +26,7 @@ export default function MagazinesPage() {
     <section className="space-y-8">
       <div className="border-b border-neutral-200 pb-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          Print-Grade Editions
+          The Hague Quarterly
         </p>
         <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-black">
           Magazines
