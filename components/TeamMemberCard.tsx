@@ -10,13 +10,14 @@ export default function TeamMemberCard({ member }: { member: TeamMember }) {
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white/90 p-6 shadow-[0_12px_32px_-8px_rgba(10,10,10,0.08)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-emerald-700 hover:shadow-xl">
       <div>
-        <div className="relative h-48 w-full overflow-hidden rounded-xl bg-neutral-900">
-          <Image
-            src={member.photo}
-            alt={member.name}
-            fill
-            className="object-cover"
-          />
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-900">
+        <Image
+        src={member.photo}
+        alt={member.name}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="object-cover object-top"
+        />
         </div>
 
         <h2 className="mt-4 font-serif text-xl font-bold text-black">

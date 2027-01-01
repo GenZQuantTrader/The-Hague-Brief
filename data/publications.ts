@@ -9,6 +9,7 @@ export interface ArticleItem {
   excerpt?: string;
   content: string[];
   footnotes?: string[];
+  image?: string; // e.g. "/images/article-1.jpg"
 };
 
 export type OpinionItem = {
@@ -59,6 +60,7 @@ export const articles: ArticleItem[] = [
     category: "Data Privacy & Law",
     date: "November 2026",
     readTime: "10 min read",
+    image: "/images/article-1.jpg",
     excerpt:
       "An examination of Data Processing Agreements under the Nigeria Data Protection Act 2023 and GAID 2025, exploring mandatory clauses, consequences of non-execution, and dual-compliant drafting alongside Article 28 of the EU GDPR.",
     content: [

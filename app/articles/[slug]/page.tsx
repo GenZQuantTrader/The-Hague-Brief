@@ -34,6 +34,16 @@ export default async function ArticleDetailPage({
         </p>
       </header>
 
+      {article.image && (
+  <div className="my-8 overflow-hidden rounded-2xl border border-neutral-200">
+    <img
+      src={article.image}
+      alt={article.title}
+      className="max-h-[480px] w-full object-cover"
+    />
+  </div>
+)}
+
       <div className="mt-8 space-y-5 text-base leading-relaxed text-zinc-800">
         {article.content.map((paragraph, idx) => (
           <p key={idx}>{paragraph}</p>

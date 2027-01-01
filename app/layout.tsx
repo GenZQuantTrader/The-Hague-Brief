@@ -22,9 +22,6 @@ export const metadata: Metadata = {
     "Global issues, candid interviews, reported articles and sharp opinions.",
 };
 
-<Suspense fallback={null}>
-  <Navbar />
-</Suspense>
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,16 +41,22 @@ export default function RootLayout({
         </div>
 
         <Suspense fallback={null}>
-  <Navbar />
-</Suspense>
+          <Navbar />
+        </Suspense>
+
         <main className="mx-auto max-w-6xl px-6 py-12">{children}</main>
 
         <footer className="mt-20 border-t border-neutral-800 bg-black text-neutral-300">
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 py-12 md:flex-row md:items-center">
             <div>
-              <p className="flex items-center gap-2 font-serif text-2xl font-bold tracking-tight text-white">
+              <p className="flex items-center gap-2.5 font-serif text-2xl font-bold tracking-tight text-white">
+                <img
+                  src="/Hague-Logo.png"
+                  alt="The Hague Brief logo"
+                  className="h-14 w-auto rounded bg-white p-0.5 object-contain"
+                />
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                The Hague Brief
+                <span>The Hague Brief</span>
               </p>
               <p className="mt-1 text-sm text-neutral-400">
                 Global conversations on law, policy and geopolitics.

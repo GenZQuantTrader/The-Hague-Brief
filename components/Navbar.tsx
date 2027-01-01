@@ -26,12 +26,14 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-3 font-serif text-xl font-bold tracking-tight text-green-900 transition hover:text-emerald-800"
         >
-          <span className="inline-block h-3 w-3 rounded-full bg-emerald-700" />
-          <span className="font-serif text-2xl font-extrabold tracking-tight text-black">
+            <img 
+            src="/Hague-Logo.png"
+            alt="The Hague Brief logo"
+            className="h-12 w-auto object-contain"
+            />
             The Hague Brief
-          </span>
         </Link>
 
         {/* Right Side: Latest Issue + Options Menu */}

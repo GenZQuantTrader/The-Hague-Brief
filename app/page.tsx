@@ -1,6 +1,25 @@
 import Link from "next/link";
+import { articles } from "@/data/publications";
+import {
+  SwipableUpdatesCarousel,
+  type UpdateSlideItem,
+} from "@/components/SwipableUpdatesCarousel";
 
 export default function HomePage() {
+  const newsUpdates: UpdateSlideItem[] = articles
+    .filter((item) =>
+      /news|brief|bulletin|announcement/i.test(item.category ?? "")
+    )
+    .slice(0, 8);
+
+  const articleUpdates: UpdateSlideItem[] = articles
+    .filter((item) =>
+      !/news|brief|bulletin|announcement/i.test(item.category ?? "")
+    )
+    .slice(0, 8);
+
+  const newsSlides = newsUpdates.length > 0 ? newsUpdates : articles.slice(0, 4);
+
   return (
     <div className="space-y-16">
       {/* Editorial Top Banner */}
@@ -12,14 +31,19 @@ export default function HomePage() {
         <span>Global Issues • Expert Analysis</span>
         <span>Lagos • Hague • Global</span>
       </div>
-      
-      <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
-            Cover Story • Quarterly Icon
-            </span>
+
+      {/* Swipable News Updates */}
+      <SwipableUpdatesCarousel
+        id="news-updates-heading"
+        subtitle="Global News • Swipe for more"
+        heading="News Updates"
+        viewAllHref="/articles"
+        viewAllLabel="All News"
+        items={newsSlides.map((item) => ({ ...item, tag: "News Update" }))}
+      />
 
       {/* Hero Split: Magazine Mockup First, Then Quote & Download Buttons */}
       <section className="grid items-center gap-12 lg:grid-cols-12">
-        {/* 1. Stylized Print Magazine Cover Card */}
         <div className="lg:col-span-5">
           <Link
             href="/magazines"
@@ -43,7 +67,7 @@ export default function HomePage() {
                 Ituah Imahnze
               </h2>
               <p className="text-sm text-neutral-300">
-                Inside the minds of Nigeria's leading legal experts, thought leaders and policy makers.
+                Inside the minds of Nigeria&apos;s leading legal experts, thought leaders and policy makers.
               </p>
             </div>
 
@@ -56,13 +80,15 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* 2. Cover Story, Quote & Download Buttons */}
         <div className="space-y-6 lg:col-span-7">
+          <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
+            Cover Story • Quarterly Icon
+          </span>
           <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-black sm:text-6xl">
             Ituah Imhanze MCIArb UK, FCArb: Managing Partner, KENNA
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-neutral-600">
-            "When I reflect on the moments that have shaped my career, I find that they have less to do with titles or landmark victories than with a lesson about what it truly means to serve a client well..."
+            &ldquo;When I reflect on the moments that have shaped my career, I find that they have less to do with titles or landmark victories than with a lesson about what it truly means to serve a client well...&rdquo;
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
@@ -91,6 +117,20 @@ export default function HomePage() {
           — From the Editors’ Note, Issue 01
         </footer>
       </blockquote>
+
+      {/* Swipable Article Updates */}
+      <SwipableUpdatesCarousel
+        id="article-updates-heading"
+        subtitle="Commentary & Research • Swipe or Drag"
+        heading="Article Updates"
+        viewAllHref="/articles"
+        viewAllLabel="All Articles"
+        items={articleUpdates.map((item) => ({
+          ...item,
+          image: item.image,
+          tag: item.category || "Article",
+        }))}
+      />
 
       {/* Interactive Section Cards */}
       <section className="space-y-6">
